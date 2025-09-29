@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Page de Connexion</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #2980b9, #6dd5fa, #ffffff);
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .login-box {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0px 4px 20px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 360px;
+    }
+    h2 { margin-bottom: 18px; color: #2c3e50; }
+    .input-group { position: relative; width: 88%; margin: 0 auto 12px; }
+    input {
+      padding: 12px;
+      width: 100%;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+    .toggle-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      font-size: 18px;
+      color: #2980b9;
+      user-select: none;
+    }
+    button {
+      padding: 12px 20px;
+      background: #2980b9;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 10px;
+      width: 88%;
+    }
+    button:hover { background: #1c5980; }
+    #error { color: #c00; margin-top: 12px; font-weight: 600; min-height:18px; }
+    .small { font-size: 13px; color: #666; margin-top:8px; }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <h2>🔑 Connexion</h2>
+
+    <div class="input-group">
+      <input type="password" id="codeInput" placeholder="Entrez votre code (ex : bacsc44)">
+      <span class="toggle-btn" onclick="toggleCode()">👁️</span>
+    </div>
+
+    <button onclick="login()">Se connecter</button>
+    <p id="error"></p>
+    <p class="small">Entrez uniquement le <strong>code</strong> fourni (ex: <em>bacsc44</em>).</p>
+  </div>
+
+  <script>
+    // codes + liens fournis
+    const codes = {
+      "bactech55": "https://sites.google.com/view/bactech/accueil",
+      "bacsc44": "https://sites.google.com/view/bacsc12/accueil",
+      "baceco66": "https://sites.google.com/view/baceco1/accueil",
+      "bacmath77": "https://sites.google.com/view/bacmath/accueil",
+      "baclettre88": "https://sites.google.com/view/baclettre/accueil",
+      "math4math": "https://sites.google.com/view/math5mat/accueil",
+      "math4tech": "https://sites.google.com/view/math1tech/accueil",
+      "math4sc": "https://sites.google.com/view/math123a/accueil",
+      "math4eco": "https://sites.google.com/view/mat1eco/accueil",
+      "phy4math": "https://sites.google.com/view/phy1math/accueil",
+      "phy4sc": "https://sites.google.com/view/physique1a/accueil",
+      "phy4tech": "https://sites.google.com/view/phy1tech/accueil",
+      "sc4sc": "https://sites.google.com/view/svt1q/accueil",
+      "sc4math": "https://sites.google.com/view/svt1mat/accueil",
+      "eco4eco": "https://sites.google.com/view/eco1eco/accueil",
+      "ges4eco": "https://sites.google.com/view/ges1eco/accueil",
+      "mec4tech": "https://sites.google.com/view/mecanique1mec/accueil",
+      "elect4tech": "https://sites.google.com/view/elect1tech/accueil",
+      "arabe4lettre": "https://sites.google.com/view/arabe1lttr/accueil",
+      "fr4lettre": "https://sites.google.com/view/fr12lettr/accueil",
+      "an4lettre": "https://sites.google.com/view/ang1lettr/accueil",
+      "philo4lettre": "https://sites.google.com/view/philo1lettr/accueil"
+    };
+
+    function login() {
+      const code = document.getElementById("codeInput").value.trim();
+      const err = document.getElementById("error");
+      err.textContent = "";
+      if (!code) { err.textContent = "Veuillez entrer un code."; return; }
+
+      // convert to lowercase to avoid case problems
+      const key = code.toLowerCase();
+      if (codes[key]) {
+        // redirect to the student's page
+        window.location.href = codes[key];
+      } else {
+        err.textContent = "❌ Code invalide, réessayez.";
+      }
+    }
+
+    function toggleCode() {
+      const input = document.getElementById("codeInput");
+      input.type = (input.type === "password") ? "text" : "password";
+    }
+  </script>
+</body>
+</html>
